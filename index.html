@@ -242,6 +242,11 @@
     font-size: .9375rem;
     max-width: 68ch;
   }
+  .decision--stop {
+    background: var(--warn-soft);
+    border-left-color: var(--warn);
+  }
+  .decision .chip { flex: none; }
 
   .pkg {
     background: var(--surface);
@@ -340,6 +345,15 @@
       jede Bewerbung, jede Signatur zeigt dorthin — <code>relaunch12x.agency</code> taucht in
       keinem Verzeichnis auf.</span>
     </div>
+    <div class="decision decision--stop">
+      <span class="chip chip--gap">offen · Jo</span>
+      <span>Die <strong>Firmierung</strong> ist damit noch nicht entschieden. Laut Stammdaten
+      (Stand 12.08.2026) firmiert das Einzelunternehmen als <strong>Relaunch12x</strong>, in
+      Sevdesk als „Relaunch12x Agentur", Inhaberzusatz Johannes Hartmann. „Growth Creators" ist
+      bisher nur eine Geschäftsbezeichnung, die GmbH ist nicht eingetragen. Domain und Firmierung
+      sind zwei getrennte Entscheidungen — bis die zweite gefallen ist, wird
+      <strong>kein Verzeichnis-Eintrag und keine LinkedIn-Seite angelegt</strong>.</span>
+    </div>
   </header>
 
   <!-- ============ 01 STAMMDATEN ============ -->
@@ -358,14 +372,18 @@
           <tr><th>Feld</th><th>Wert</th><th>Status</th></tr>
         </thead>
         <tbody>
-          <tr><td class="field">Rechtsform</td><td class="val">Einzelunternehmen (kein GmbH-Zusatz)</td><td><span class="chip chip--ok">belegt</span></td></tr>
-          <tr><td class="field">Offizielle Firmierung</td><td class="val"><code>Johannes Hartmann (Growth Creators)</code></td><td><span class="chip chip--ok">belegt</span></td></tr>
-          <tr><td class="field">Marken-/Handelsname</td><td class="val"><code>Growth Creators</code></td><td><span class="chip chip--ok">belegt</span></td></tr>
+          <tr><td class="field">Rechtsform</td><td class="val">Einzelunternehmen · GmbH nicht eingetragen</td><td><span class="chip chip--ok">Stammdaten</span></td></tr>
+          <tr><td class="field">Inhaber</td><td class="val">Johannes Hartmann</td><td><span class="chip chip--ok">Stammdaten</span></td></tr>
+          <tr><td class="field">Firmierung laut Stammdaten</td><td class="val"><code>Relaunch12x</code> · in Sevdesk „Relaunch12x Agentur", Inhaberzusatz Johannes Hartmann</td><td><span class="chip chip--gap">Konflikt</span></td></tr>
+          <tr><td class="field">Firmierung laut Impressum</td><td class="val"><code>Johannes Hartmann (Growth Creators)</code></td><td><span class="chip chip--gap">Konflikt</span></td></tr>
+          <tr><td class="field">Marken-/Anzeigename</td><td class="val">offen — Entscheidung Jo</td><td><span class="chip chip--gap">offen</span></td></tr>
+          <tr><td class="field">Handelsregister</td><td class="val">nicht zutreffend (Einzelunternehmen)</td><td><span class="chip chip--ok">Stammdaten</span></td></tr>
           <tr><td class="field">Straße</td><td class="val">Muesmannstraße 10</td><td><span class="chip chip--ok">belegt</span></td></tr>
           <tr><td class="field">PLZ / Ort</td><td class="val">86199 Augsburg, Deutschland</td><td><span class="chip chip--ok">belegt</span></td></tr>
           <tr><td class="field">E-Mail</td><td class="val"><code>johannes@growth-creators.ai</code></td><td><span class="chip chip--ok">belegt</span></td></tr>
           <tr><td class="field">Website</td><td class="val"><code>https://growth-creators.ai</code> — kanonisch</td><td><span class="chip chip--ok">entschieden</span></td></tr>
-          <tr><td class="field">USt-IdNr.</td><td class="val"><code>DE458356152</code></td><td><span class="chip chip--ok">belegt</span></td></tr>
+          <tr><td class="field">USt-IdNr.</td><td class="val"><code>DE458356152</code></td><td><span class="chip chip--ok">Stammdaten</span></td></tr>
+          <tr><td class="field">Steuernummer</td><td class="val">bewusst nicht dokumentiert — kommt bei Bedarf direkt von Jo</td><td><span class="chip chip--skip">nicht ins Repo</span></td></tr>
           <tr><td class="field">Telefon</td><td class="val">—</td><td><span class="chip chip--gap">fehlt</span></td></tr>
           <tr><td class="field">Gründungsjahr</td><td class="val">—</td><td><span class="chip chip--gap">fehlt</span></td></tr>
           <tr><td class="field">Mitarbeiterzahl</td><td class="val">4 → Auswahlfeld <code>2–10</code></td><td><span class="chip chip--ok">ableitbar</span></td></tr>
@@ -460,7 +478,7 @@
   <!-- ============ 03 BLOCKER ============ -->
   <section>
     <div class="eyebrow">// 03 — Zuerst lösen</div>
-    <h2>Ein Punkt entschieden, vier offen</h2>
+    <h2>Ein Punkt entschieden, fünf offen</h2>
     <p class="lede">
       Wer sich mit unfertigen Daten einträgt, zementiert sie: Verzeichnisse werden voneinander
       abgeschrieben, Korrekturen dauern Monate. Diese Punkte vorher klären.
@@ -482,6 +500,33 @@
       </div>
       <div class="blocker">
         <div class="blocker__n">01</div>
+        <div class="blocker__t">Unter welchem Namen tragen wir ein?</div>
+        <p class="blocker__b">
+          Die Stammdaten sagen <strong>Relaunch12x</strong>, das Impressum sagt
+          <strong>Johannes Hartmann (Growth Creators)</strong>, die Website heißt Growth Creators.
+          Für Verzeichnisse ist das kein Schönheitsfehler: Gelbe Seiten, 11880, IHK und Trustpilot
+          hängen am rechtlichen Träger, und Clutch verlangt eine Firmen-Mailadresse auf der
+          Domain. Wenn Rechnung, Bankkonto und Eintrag drei verschiedene Namen tragen, scheitern
+          Verifizierungen oder erzeugen genau den gespaltenen Entity-Zustand, den dieses Vorhaben
+          verhindern soll.
+        </p>
+        <p class="blocker__b">
+          Rechtlich sauber ist beides möglich: Ein Einzelunternehmer darf unter einer
+          Geschäftsbezeichnung auftreten, solange der Inhabername genannt wird — also
+          <code>Growth Creators – Inhaber Johannes Hartmann</code>. Das ist die Form, die in
+          Verzeichnisse gehört, wenn Growth Creators der Auftritt bleibt.
+        </p>
+        <p class="blocker__b">
+          Zwei Gründe, warum das <em>vor</em> dem ersten Eintrag geklärt sein muss: Namen sind
+          das einzige Feld, das man später nicht billig ändert — LinkedIn-URL und Clutch-Slug
+          werden aus dem Namen gebildet und von anderen Verzeichnissen abgeschrieben. Und wenn
+          die GmbH ohnehin ansteht, ändert sich die Firmierung ein zweites Mal; dann lieber einmal
+          zum richtigen Zeitpunkt eintragen als dreimal korrigieren.
+        </p>
+      </div>
+
+      <div class="blocker">
+        <div class="blocker__n">02</div>
         <div class="blocker__t">Keine Telefonnummer</div>
         <p class="blocker__b">
           Gelbe Seiten, 11880 und die IHK bauen ihren Eintrag um NAP — Name, Adresse, Phone.
@@ -490,7 +535,7 @@
         </p>
       </div>
       <div class="blocker">
-        <div class="blocker__n">02</div>
+        <div class="blocker__n">03</div>
         <div class="blocker__t">Kein Logo als Datei</div>
         <p class="blocker__b">
           In <code>public/images/</code> liegen nur Fotos, kein Logo. Gebraucht werden:
@@ -500,7 +545,7 @@
         </p>
       </div>
       <div class="blocker">
-        <div class="blocker__n">03</div>
+        <div class="blocker__n">04</div>
         <div class="blocker__t">Keine Referenzen, keine Reviews</div>
         <p class="blocker__b">
           Clutch, Sortlist, Trustpilot und Agenturmatching sind Bewertungsplattformen, keine
@@ -514,10 +559,10 @@
         </p>
       </div>
       <div class="blocker">
-        <div class="blocker__n">04</div>
+        <div class="blocker__n">05</div>
         <div class="blocker__t">Einzelunternehmen vs. Startup-Verzeichnisse</div>
         <p class="blocker__b">
-          Laut Impressum seid ihr ein Einzelunternehmen ohne Handelsregistereintrag. Crunchbase,
+          Laut Stammdaten seid ihr ein Einzelunternehmen ohne Handelsregistereintrag. Crunchbase,
           Wellfound und F6S sind auf finanzierte Startups mit Gesellschaftsform ausgelegt.
           Eintragen könnt ihr euch, aber das Profil bleibt dünn (keine Funding-Runde, kein HRB,
           keine Investoren) — und dünne Profile sind schwache Entity-Signale.
@@ -541,8 +586,10 @@
         <div class="pkg__h">Paket A · NAP</div>
         <div class="pkg__for">Gelbe Seiten · 11880 · IHK Schwaben · Trustpilot</div>
         <ul>
-          <li>Firmierung: Johannes Hartmann (Growth Creators)</li>
-          <li>Muesmannstraße 10, 86199 Augsburg</li>
+          <li>Firmierung <span class="chip chip--gap">offen</span> — entweder
+            <code>Growth Creators – Inhaber Johannes Hartmann</code> oder
+            <code>Relaunch12x Agentur – Johannes Hartmann</code>, siehe Blocker 01</li>
+          <li>Muesmannstraße 10, 86199 Augsburg, Deutschland</li>
           <li>Telefon <span class="chip chip--gap">fehlt</span></li>
           <li>johannes@growth-creators.ai</li>
           <li>https://growth-creators.ai</li>
@@ -816,9 +863,10 @@
       <table>
         <thead><tr><th>Schritt</th><th>Was</th><th>Blockiert</th></tr></thead>
         <tbody>
+          <tr><td class="field">0</td><td><strong>Firmierung mit Jo klären</strong> — Growth Creators oder Relaunch12x, und ob die GmbH kurzfristig kommt</td><td><strong>alles</strong></td></tr>
           <tr><td class="field">1</td><td>Telefonnummer besorgen, Logo exportieren, Raphaels Nachname + Gründungsjahr ergänzen, 301 von relaunch12x.agency setzen</td><td>alles Weitere</td></tr>
           <tr><td class="field">2</td><td>Paket A–D einmal ausformulieren und ablegen</td><td>jedes Formular</td></tr>
-          <tr><td class="field">3</td><td>LinkedIn-Firmenseite anlegen</td><td>Clutch, Sortlist, Crunchbase</td></tr>
+          <tr><td class="field">3</td><td>LinkedIn-Firmenseite anlegen — <em>erst nach Schritt 0</em>, die URL wird aus dem Namen gebildet</td><td>Clutch, Sortlist, Crunchbase</td></tr>
           <tr><td class="field">4</td><td>Einen Kunden für ein Referenz-Interview gewinnen</td><td>Clutch, Sortlist, Agenturmatching, Trustpilot</td></tr>
           <tr><td class="field">5</td><td>IHK, Gelbe Seiten (Grundeintrag), 11880 — reine NAP-Einträge</td><td>—</td></tr>
           <tr><td class="field">6</td><td>Sortlist, Clutch, dasauge</td><td>—</td></tr>
@@ -831,9 +879,11 @@
   </section>
 
   <p class="foot">
-    Alle Werte stammen aus <code>impressum.astro</code>, <code>content.ts</code>,
-    <code>schema.ts</code>, <code>authors.ts</code> und <code>astro.config.mjs</code> —
-    nichts davon ist erfunden. Felder mit <span class="chip chip--gap">fehlt</span> existieren im
+    Rechtliche Angaben aus der Stammdaten-Datei, Stand 12.08.2026; sie haben Vorrang vor dem
+    Repo, wo die Firmierung abweicht. Alle übrigen Werte aus <code>impressum.astro</code>,
+    <code>content.ts</code>, <code>schema.ts</code>, <code>authors.ts</code> und
+    <code>astro.config.mjs</code> — nichts davon ist erfunden. Die Steuernummer steht bewusst
+    weder hier noch im Repo. Felder mit <span class="chip chip--gap">fehlt</span> existieren im
     Repo nicht und müssen von euch kommen. Alle Anmelde-URLs, Preise und Aufnahmeregeln wurden im
     August 2026 direkt bei den Anbietern geprüft — dabei haben sich zwei Angaben der ersten Fassung
     korrigiert: Design Made in Germany kostet 200 € + MwSt. pro Jahr statt nichts, und der
