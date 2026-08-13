@@ -111,7 +111,7 @@
   }
 
   /* ---------- sections ---------- */
-  section { display: flex; flex-direction: column; gap: 1.25rem; }
+  section { display: flex; flex-direction: column; gap: 1.25rem; scroll-margin-top: 1.5rem; }
   .eyebrow {
     font-family: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Consolas", monospace;
     font-size: .6875rem;
@@ -352,7 +352,8 @@
       Sevdesk als „Relaunch12x Agentur", Inhaberzusatz Johannes Hartmann. „Growth Creators" ist
       bisher nur eine Geschäftsbezeichnung, die GmbH ist nicht eingetragen. Domain und Firmierung
       sind zwei getrennte Entscheidungen — bis die zweite gefallen ist, wird
-      <strong>kein Verzeichnis-Eintrag und keine LinkedIn-Seite angelegt</strong>.</span>
+      <strong>kein Verzeichnis-Eintrag und keine LinkedIn-Seite angelegt</strong>.
+      Alle Fragen dazu stehen gesammelt in <a href="#fragen">Abschnitt 09</a>.</span>
     </div>
   </header>
 
@@ -873,6 +874,77 @@
           <tr><td class="field">7</td><td>Agenturmatching anschreiben, Qwoted-Profil, unternehmer.de pitchen</td><td>—</td></tr>
           <tr><td class="field">8</td><td><code>sameAs</code>, <code>address</code>, <code>logo</code> in <code>schema.ts</code> nachziehen</td><td>—</td></tr>
           <tr><td class="field">9</td><td>Optional und kostenpflichtig: Design Made in Germany, Awwwards</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 09 FRAGEN ============ -->
+  <section id="fragen">
+    <div class="eyebrow">// 09 — Offene Fragen</div>
+    <h2>Was wir von euch brauchen</h2>
+    <p class="lede">
+      Alle Punkte, die dieses Dokument nicht aus Repo oder Stammdaten beantworten kann,
+      an einer Stelle. Reihenfolge nach Dringlichkeit: Block 1 blockiert jeden Eintrag,
+      Block 2 blockiert einzelne Plattformen, Block 3 und 4 kosten Geld oder Zeit.
+    </p>
+
+    <h3>1 · Firmierung — blockiert alles (Jo)</h3>
+    <div class="scroller">
+      <table>
+        <thead><tr><th>Frage</th><th>Warum sie zählt</th></tr></thead>
+        <tbody>
+          <tr><td>Growth Creators oder Relaunch12x — welcher Name steht in den Verzeichnissen?</td><td>Bestimmt LinkedIn-URL, Clutch-Slug und jede Folge-Nennung</td></tr>
+          <tr><td>Falls Growth Creators: Eintrag als <code>Growth Creators – Inhaber Johannes Hartmann</code>?</td><td>Rechtssichere Form für Einzelunternehmen mit Geschäftsbezeichnung</td></tr>
+          <tr><td>Wann kommt die GmbH?</td><td>Bei Registrierung binnen ~6 Monaten lieber warten — sonst müssen alle Einträge zweimal gemacht werden</td></tr>
+          <tr><td>Bleibt Relaunch12x als Marke bestehen oder wird sie abgelöst?</td><td>Entscheidet, ob die 301-Weiterleitung von <code>relaunch12x.agency</code> richtig ist</td></tr>
+          <tr><td>Auf welchen Namen laufen Bankkonto und Rechnungen?</td><td>Muss zum Verzeichniseintrag passen, sonst scheitern Verifizierungen</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>2 · Fehlende Daten — blockiert einzelne Plattformen</h3>
+    <div class="scroller">
+      <table>
+        <thead><tr><th>Frage</th><th>Wer</th><th>Blockiert</th></tr></thead>
+        <tbody>
+          <tr><td>Telefonnummer — Festnetz 0821 oder Mobil? Wer nimmt ab?</td><td class="nowrap">Jo</td><td>Gelbe Seiten, 11880, IHK, Paket A</td></tr>
+          <tr><td>Gründungsjahr des Einzelunternehmens?</td><td class="nowrap">Jo</td><td>LinkedIn, Crunchbase, Paket B</td></tr>
+          <tr><td>Raphaels Nachname?</td><td class="nowrap">Raphael</td><td>Paket C, Gründerprofile, JSON-LD</td></tr>
+          <tr><td>Existiert ein Logo, und wer exportiert 512×512 PNG plus SVG?</td><td class="nowrap">Design</td><td>fast alle Profile</td></tr>
+          <tr><td>Öffnungszeiten für die Branchenbücher?</td><td class="nowrap">Team</td><td>Gelbe Seiten, 11880</td></tr>
+          <tr><td>Sollen Ebrahim und Abdalla öffentlich als Team genannt werden?</td><td class="nowrap">Team</td><td>LinkedIn, Paket B</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>3 · Inhalt und Referenzen</h3>
+    <div class="scroller">
+      <table>
+        <thead><tr><th>Frage</th><th>Warum sie zählt</th></tr></thead>
+        <tbody>
+          <tr><td>Gibt es ein abgeschlossenes Mandat, dessen Kunde ein 20-Minuten-Interview gibt?</td><td>Ohne das bleiben Clutch und Sortlist wirkungslos</td></tr>
+          <tr><td>Dürfen Kundennamen genannt werden, oder gilt NDA?</td><td>Entscheidet, ob Cases anonymisiert werden müssen</td></tr>
+          <tr><td>Stimmt der Leistungs-Split SEO 30 % · Paid 25 % · Web 25 % · Strategie 20 %?</td><td>Clutch und Sortlist verlangen Prozentangaben; Vorschlag ist geschätzt</td></tr>
+          <tr><td>Sollen die Preise (2.500 € Strategy, 2.490 €/Monat) in Verzeichnissen stehen?</td><td>Stehen bereits öffentlich im FAQ — Konsistenz spricht dafür</td></tr>
+          <tr><td>Eine-Nische-ein-Kunde-Regel in Profilen erwähnen?</td><td>Starkes Differenzierungssignal, schränkt aber eingehende Anfragen ein</td></tr>
+          <tr><td>Wer schreibt und prüft die englischen Texte für Clutch?</td><td>Paket B existiert bisher nur auf Deutsch</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4 · Budget und Zuständigkeit</h3>
+    <div class="scroller">
+      <table>
+        <thead><tr><th>Frage</th><th>Betrag / Aufwand</th></tr></thead>
+        <tbody>
+          <tr><td>Design Made in Germany freigeben?</td><td class="nowrap">200 € + MwSt./Jahr</td></tr>
+          <tr><td>Awwwards-Einreichung freigeben?</td><td class="nowrap">$65 einmalig</td></tr>
+          <tr><td>Gelbe Seiten: kostenloser Grundeintrag oder Starteintrag mit Abo-Folge?</td><td class="nowrap">0 € oder 29,90 €/Monat</td></tr>
+          <tr><td>Agenturmatching-Provision auf umgesetztes Volumen akzeptabel?</td><td class="nowrap">variabel</td></tr>
+          <tr><td>Wer betreut Qwoted? Anfragen kommen täglich und verfallen schnell</td><td class="nowrap">laufend</td></tr>
+          <tr><td>Wer pflegt die Einträge, inkl. Quartals-Update bei Agenturmatching?</td><td class="nowrap">laufend</td></tr>
+          <tr><td>Wer postet auf Reddit, mit welchem persönlichen Account?</td><td class="nowrap">laufend</td></tr>
         </tbody>
       </table>
     </div>
