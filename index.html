@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="description" content="Interne Arbeitsunterlage: Firmendaten, Bewerbungs-Pakete und Anmelde-Links für Verzeichniseinträge.">
+<title>Entity Kit · Growth Creators</title>
+<style>
+  :root {
+    --ground: #f6f7fa;
+    --surface: #ffffff;
+    --surface-2: #eef1f6;
+    --ink: #0f131b;
+    --ink-2: #545d72;
+    --ink-3: #868fa3;
+    --rule: #dce0e9;
+    --rule-2: #c6ccda;
+    --accent: #1f3fbf;
+    --accent-soft: #e7ebfb;
+    --warn: #9a4b06;
+    --warn-soft: #fbeee0;
+    --ok: #0e6b60;
+    --ok-soft: #e2f2ef;
+    --mute-soft: #eaecf1;
+    --shadow: 0 1px 2px rgba(15, 19, 27, .06), 0 8px 24px -16px rgba(15, 19, 27, .25);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #0b0e15;
+      --surface: #121722;
+      --surface-2: #1a212e;
+      --ink: #e7ebf3;
+      --ink-2: #99a3b8;
+      --ink-3: #6f7a90;
+      --rule: #212938;
+      --rule-2: #2f3a4d;
+      --accent: #8ba3ff;
+      --accent-soft: #1a2340;
+      --warn: #e5a961;
+      --warn-soft: #2e2314;
+      --ok: #52cfb6;
+      --ok-soft: #102a28;
+      --mute-soft: #1a212e;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px -16px rgba(0, 0, 0, .8);
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #0b0e15;
+    --surface: #121722;
+    --surface-2: #1a212e;
+    --ink: #e7ebf3;
+    --ink-2: #99a3b8;
+    --ink-3: #6f7a90;
+    --rule: #212938;
+    --rule-2: #2f3a4d;
+    --accent: #8ba3ff;
+    --accent-soft: #1a2340;
+    --warn: #e5a961;
+    --warn-soft: #2e2314;
+    --ok: #52cfb6;
+    --ok-soft: #102a28;
+    --mute-soft: #1a212e;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px -16px rgba(0, 0, 0, .8);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: clamp(2rem, 5vw, 4.5rem) clamp(1rem, 4vw, 2.5rem) 6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+  }
+
+  /* ---------- masthead ---------- */
+  .mast { display: flex; flex-direction: column; gap: 1rem; }
+  .wordmark {
+    font-family: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Consolas", monospace;
+    font-size: .75rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  h1 {
+    font-family: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Consolas", monospace;
+    font-size: clamp(1.75rem, 4.5vw, 2.6rem);
+    line-height: 1.15;
+    letter-spacing: -.02em;
+    margin: 0;
+    text-wrap: balance;
+    font-weight: 600;
+  }
+  .standfirst {
+    max-width: 60ch;
+    color: var(--ink-2);
+    font-size: 1.0625rem;
+    margin: 0;
+  }
+
+  /* ---------- sections ---------- */
+  section { display: flex; flex-direction: column; gap: 1.25rem; }
+  .eyebrow {
+    font-family: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Consolas", monospace;
+    font-size: .6875rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+  }
+  .eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+  h2 {
+    font-family: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Consolas", monospace;
+    font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+    letter-spacing: -.01em;
+    margin: 0;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  .lede { margin: 0; max-width: 68ch; color: var(--ink-2); }
+  p { margin: 0; max-width: 68ch; }
+  h3 {
+    font-size: .8125rem;
+    font-family: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Consolas", monospace;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    margin: 0;
+    font-weight: 600;
+  }
+
+  /* ---------- tables ---------- */
+  .scroller {
+    overflow-x: auto;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+  table { border-collapse: collapse; width: 100%; font-size: .875rem; }
+  th, td {
+    text-align: left;
+    padding: .6rem .85rem;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  thead th {
+    font-family: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Consolas", monospace;
+    font-size: .6875rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    background: var(--surface-2);
+    white-space: nowrap;
+    font-weight: 600;
+  }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.field {
+    font-family: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Consolas", monospace;
+    font-size: .8125rem;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+  td.val { font-variant-numeric: tabular-nums; }
+  td.val code, .val-mono {
+    font-family: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Consolas", monospace;
+    font-size: .8125rem;
+  }
+  .nowrap { white-space: nowrap; }
+
+  /* ---------- chips ---------- */
+  .chip {
+    display: inline-block;
+    font-family: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Consolas", monospace;
+    font-size: .625rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: .15rem .45rem;
+    border-radius: 3px;
+    white-space: nowrap;
+    font-weight: 600;
+  }
+  .chip--gap { background: var(--warn-soft); color: var(--warn); }
+  .chip--ok { background: var(--ok-soft); color: var(--ok); }
+  .chip--skip { background: var(--mute-soft); color: var(--ink-3); }
+  .chip--free { background: var(--accent-soft); color: var(--accent); }
+
+  /* ---------- blockers ---------- */
+  .blockers { display: flex; flex-direction: column; gap: .75rem; }
+  .blocker {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 0 1rem;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--warn);
+    border-radius: 5px;
+    padding: .9rem 1.1rem;
+    box-shadow: var(--shadow);
+  }
+  .blocker__n {
+    font-family: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Consolas", monospace;
+    font-size: .875rem;
+    color: var(--warn);
+    font-weight: 600;
+    padding-top: .1rem;
+  }
+  .blocker__t { font-weight: 600; font-size: .9375rem; }
+  .blocker__b { grid-column: 2; color: var(--ink-2); font-size: .875rem; max-width: 66ch; }
+  .blocker__b + .blocker__b { margin-top: .4rem; }
+  .blocker--done { border-left-color: var(--ok); }
+  .blocker--done .blocker__n { color: var(--ok); }
+
+  .decision {
+    display: flex;
+    align-items: baseline;
+    gap: .7rem;
+    background: var(--ok-soft);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--ok);
+    border-radius: 5px;
+    padding: .8rem 1rem;
+    font-size: .9375rem;
+    max-width: 68ch;
+  }
+
+  .pkg {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    padding: 1rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: .55rem;
+    box-shadow: var(--shadow);
+  }
+  .pkg__h {
+    font-family: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Consolas", monospace;
+    font-size: .8125rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .pkg__for { font-size: .8125rem; color: var(--ink-3); }
+  .pkg ul { font-size: .875rem; gap: .25rem; }
+
+  /* ---------- copy blocks ---------- */
+  .copyblock {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    padding: .9rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+    box-shadow: var(--shadow);
+  }
+  .copyblock__meta {
+    font-family: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Consolas", monospace;
+    font-size: .625rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    display: flex;
+    gap: .6rem;
+    align-items: baseline;
+  }
+  .copyblock__text { font-size: .9375rem; max-width: 70ch; }
+  .grid-2 { display: grid; gap: .75rem; grid-template-columns: 1fr; }
+  @media (min-width: 44rem) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+
+  pre {
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    padding: 1rem 1.1rem;
+    overflow-x: auto;
+    font-family: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Consolas", monospace;
+    font-size: .8125rem;
+    line-height: 1.55;
+    box-shadow: var(--shadow);
+  }
+  .c-key { color: var(--accent); }
+  .c-str { color: var(--ok); }
+  .c-com { color: var(--ink-3); }
+
+  ul { margin: 0; padding-left: 1.15rem; max-width: 68ch; display: flex; flex-direction: column; gap: .35rem; }
+  li::marker { color: var(--ink-3); }
+
+  a { color: var(--accent); text-underline-offset: .15em; }
+  a:focus-visible, :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+  .foot {
+    border-top: 1px solid var(--rule);
+    padding-top: 1.25rem;
+    color: var(--ink-3);
+    font-size: .8125rem;
+    max-width: 68ch;
+  }
+  strong { font-weight: 600; }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+
+  <header class="mast">
+    <div class="wordmark">GROWTH//CREATORS · Entity &amp; Citation Kit</div>
+    <h1>Was du brauchst, bevor du dich irgendwo einträgst</h1>
+    <p class="standfirst">
+      Alle Firmendaten aus dem Repo an einem Ort, die Lücken markiert, und pro Plattform,
+      was zusätzlich verlangt wird. Fast alle diese Links sind <code>nofollow</code> — der Wert
+      liegt nicht im Linkjuice, sondern in <strong>Entity-Konsens</strong>: dieselbe Firma,
+      dieselben Daten, an vielen Orten. Genau deshalb ist Inkonsistenz hier teurer als ein fehlender Eintrag.
+    </p>
+    <div class="decision">
+      <span class="chip chip--ok">entschieden</span>
+      <span>Kanonische Domain ist <strong><code>growth-creators.ai</code></strong>. Jeder Eintrag,
+      jede Bewerbung, jede Signatur zeigt dorthin — <code>relaunch12x.agency</code> taucht in
+      keinem Verzeichnis auf.</span>
+    </div>
+  </header>
+
+  <!-- ============ 01 STAMMDATEN ============ -->
+  <section>
+    <div class="eyebrow">// 01 — Stammdaten</div>
+    <h2>Der kanonische Datensatz</h2>
+    <p class="lede">
+      Aus <code>src/pages/impressum.astro</code>, <code>src/lib/content.ts</code> und
+      <code>astro.config.mjs</code>. Ab hier gilt: nur diese Schreibweisen, überall identisch.
+      Kein „Growth-Creators", kein „GC", keine abgekürzte Straße.
+    </p>
+
+    <div class="scroller">
+      <table>
+        <thead>
+          <tr><th>Feld</th><th>Wert</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="field">Rechtsform</td><td class="val">Einzelunternehmen (kein GmbH-Zusatz)</td><td><span class="chip chip--ok">belegt</span></td></tr>
+          <tr><td class="field">Offizielle Firmierung</td><td class="val"><code>Johannes Hartmann (Growth Creators)</code></td><td><span class="chip chip--ok">belegt</span></td></tr>
+          <tr><td class="field">Marken-/Handelsname</td><td class="val"><code>Growth Creators</code></td><td><span class="chip chip--ok">belegt</span></td></tr>
+          <tr><td class="field">Straße</td><td class="val">Muesmannstraße 10</td><td><span class="chip chip--ok">belegt</span></td></tr>
+          <tr><td class="field">PLZ / Ort</td><td class="val">86199 Augsburg, Deutschland</td><td><span class="chip chip--ok">belegt</span></td></tr>
+          <tr><td class="field">E-Mail</td><td class="val"><code>johannes@growth-creators.ai</code></td><td><span class="chip chip--ok">belegt</span></td></tr>
+          <tr><td class="field">Website</td><td class="val"><code>https://growth-creators.ai</code> — kanonisch</td><td><span class="chip chip--ok">entschieden</span></td></tr>
+          <tr><td class="field">USt-IdNr.</td><td class="val"><code>DE458356152</code></td><td><span class="chip chip--ok">belegt</span></td></tr>
+          <tr><td class="field">Telefon</td><td class="val">—</td><td><span class="chip chip--gap">fehlt</span></td></tr>
+          <tr><td class="field">Gründungsjahr</td><td class="val">—</td><td><span class="chip chip--gap">fehlt</span></td></tr>
+          <tr><td class="field">Mitarbeiterzahl</td><td class="val">4 → Auswahlfeld <code>2–10</code></td><td><span class="chip chip--ok">ableitbar</span></td></tr>
+          <tr><td class="field">Märkte</td><td class="val">DE, AT, CH</td><td><span class="chip chip--ok">belegt</span></td></tr>
+          <tr><td class="field">Sprache</td><td class="val">Deutsch</td><td><span class="chip chip--ok">belegt</span></td></tr>
+          <tr><td class="field">Gründer 1</td><td class="val">Johannes „Jo" Hartmann — Co-Founder Business · Strategie &amp; Positionierung</td><td><span class="chip chip--ok">belegt</span></td></tr>
+          <tr><td class="field">Gründer 2</td><td class="val">Raphael <span style="color:var(--warn)">[Nachname]</span> — Co-Founder Technologie · Operations &amp; Compound-Growth</td><td><span class="chip chip--gap">unvollständig</span></td></tr>
+          <tr><td class="field">Team</td><td class="val">Ebrahim (Senior-Dev), Abdalla (Junior-Dev)</td><td><span class="chip chip--ok">belegt</span></td></tr>
+          <tr><td class="field">Logo (1:1, PNG/SVG)</td><td class="val">—</td><td><span class="chip chip--gap">fehlt</span></td></tr>
+          <tr><td class="field">Gründerfotos</td><td class="val"><code>/images/founder-jo.jpg</code>, <code>founder-raphael.jpg</code></td><td><span class="chip chip--ok">vorhanden</span></td></tr>
+          <tr><td class="field">OG-Bild</td><td class="val"><code>/og/og-default.jpg</code></td><td><span class="chip chip--ok">vorhanden</span></td></tr>
+          <tr><td class="field">LinkedIn-Unternehmensseite</td><td class="val">—</td><td><span class="chip chip--gap">fehlt</span></td></tr>
+          <tr><td class="field">Referenzen / Cases</td><td class="val">—</td><td><span class="chip chip--gap">fehlt</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Leistungs-Kategorien (Auswahlfelder)</h3>
+    <p>
+      Online-Marketing · Growth Marketing · B2B-Leadgenerierung · SEO · GEO/AEO ·
+      SEA/Paid · Conversion-Optimierung · Content-Marketing · Webentwicklung ·
+      Digitalstrategie. Zielgruppe überall gleich formulieren: <strong>B2B-Tech-Unternehmen im DACH-Mittelstand</strong>.
+    </p>
+
+    <h3>Preisfelder (aus dem FAQ abgeleitet)</h3>
+    <div class="scroller">
+      <table>
+        <thead><tr><th>Formularfeld</th><th>Antwort</th><th>Herleitung</th></tr></thead>
+        <tbody>
+          <tr><td class="field">Mindest-Projektbudget</td><td class="val nowrap">2.500 €</td><td>Growth Strategy, einmalig</td></tr>
+          <tr><td class="field">Min. project size (Clutch)</td><td class="val nowrap">$10,000+</td><td>2.490 €/Mon. × 4 Mon. Mindestlaufzeit ≈ 9.960 €</td></tr>
+          <tr><td class="field">Stundensatz</td><td class="val">nicht anwendbar — Retainer + Revenue-Share</td><td>15 % auf attribuiertes Neu-ARR</td></tr>
+          <tr><td class="field">Einstiegsangebot</td><td class="val">Growth Analyse, kostenlos</td><td>FAQ „Was kostet das?"</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 02 BESCHREIBUNGEN ============ -->
+  <section>
+    <div class="eyebrow">// 02 — Beschreibungstexte</div>
+    <h2>Vier Längen, DE und EN</h2>
+    <p class="lede">
+      Formulare verlangen unterschiedliche Zeichengrenzen. Diese Texte sind aus
+      <code>content.ts</code> und dem <code>organizationSchema()</code> abgeleitet, damit Website
+      und Verzeichnis dieselbe Aussage machen. Deutsche Verzeichnisse bekommen DE,
+      Clutch/Crunchbase/Trustpilot bekommen EN.
+    </p>
+
+    <div class="grid-2">
+      <div class="copyblock">
+        <div class="copyblock__meta"><span>DE · Tagline</span><span>≤ 60</span></div>
+        <div class="copyblock__text">Leadgenerierung für B2B-Tech. Bezahlt am Ergebnis.</div>
+      </div>
+      <div class="copyblock">
+        <div class="copyblock__meta"><span>EN · Tagline</span><span>≤ 60</span></div>
+        <div class="copyblock__text">Lead generation for B2B tech. Paid on results.</div>
+      </div>
+    </div>
+
+    <div class="copyblock">
+      <div class="copyblock__meta"><span>DE · Kurzbeschreibung</span><span>~155 Zeichen</span></div>
+      <div class="copyblock__text">
+        Growth Creators baut B2B-Tech-Unternehmen im DACH-Mittelstand einen lernenden Growth Loop
+        aus Messaging, Website, SEO/GEO und Paid — vergütet am Ergebnis.
+      </div>
+    </div>
+
+    <div class="copyblock">
+      <div class="copyblock__meta"><span>EN · Kurzbeschreibung</span><span>~160 Zeichen</span></div>
+      <div class="copyblock__text">
+        Growth Creators builds B2B tech companies in the DACH region a compounding growth loop —
+        messaging, website, SEO/GEO and paid — compensated on results.
+      </div>
+    </div>
+
+    <div class="copyblock">
+      <div class="copyblock__meta"><span>DE · Langbeschreibung</span><span>~600 Zeichen</span></div>
+      <div class="copyblock__text">
+        Growth Creators ist Partner für Wachstum bei B2B-Tech-Unternehmen im DACH-Mittelstand.
+        Statt Kampagnen bauen wir einen Growth Loop: Messaging auf den ICP, eine Website, die zur
+        nächsten Aktion führt, Distribution über SEO, GEO und Paid als ein System, sowie Conversion-
+        und Auswertungszyklen, die in eine Wissens-Engine zurücklaufen. Jeder Durchlauf macht den
+        nächsten treffsicherer. Der Einstieg ist eine kostenlose Growth Analyse, danach eine Growth
+        Strategy in 10 Tagen und optional eine Partnerschaft aus Retainer und Revenue-Share auf
+        attribuiertes Neu-ARR — der Erfolgsanteil legt das Risiko auf unsere Seite. Founder-Betreuung
+        bei jedem Mandat. Eine-Nische-ein-Kunde-Regel. DSGVO-konform in DACH gehostet.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 BLOCKER ============ -->
+  <section>
+    <div class="eyebrow">// 03 — Zuerst lösen</div>
+    <h2>Ein Punkt entschieden, vier offen</h2>
+    <p class="lede">
+      Wer sich mit unfertigen Daten einträgt, zementiert sie: Verzeichnisse werden voneinander
+      abgeschrieben, Korrekturen dauern Monate. Diese Punkte vorher klären.
+    </p>
+
+    <div class="blockers">
+      <div class="blocker blocker--done">
+        <div class="blocker__n">✓</div>
+        <div class="blocker__t">Kanonische Domain: growth-creators.ai</div>
+        <p class="blocker__b">
+          Damit die Entscheidung auch technisch trägt, drei Nacharbeiten: <code>relaunch12x.agency</code>
+          per <strong>301</strong> auf <code>growth-creators.ai</code> umleiten;
+          <code>agency-ops.config.json</code> korrigieren, dort steht aktuell
+          <code>"domain": "relaunch12x.agency"</code>; und in allen Formularen
+          <code>johannes@growth-creators.ai</code> als Kontaktadresse verwenden, nicht die
+          <code>@relaunch12x.agency</code>-Adresse — eine Mailadresse auf einer Fremddomain lässt
+          Verifizierungen bei Clutch und Trustpilot scheitern.
+        </p>
+      </div>
+      <div class="blocker">
+        <div class="blocker__n">01</div>
+        <div class="blocker__t">Keine Telefonnummer</div>
+        <p class="blocker__b">
+          Gelbe Seiten, 11880 und die IHK bauen ihren Eintrag um NAP — Name, Adresse, Phone.
+          Ohne Nummer entweder kein Eintrag oder ein halber. Eine Festnetznummer mit Augsburger
+          Vorwahl (0821) ist für lokale Verzeichnisse deutlich stärker als eine Mobilnummer.
+        </p>
+      </div>
+      <div class="blocker">
+        <div class="blocker__n">02</div>
+        <div class="blocker__t">Kein Logo als Datei</div>
+        <p class="blocker__b">
+          In <code>public/images/</code> liegen nur Fotos, kein Logo. Gebraucht werden:
+          quadratisch 512×512 PNG mit transparentem Hintergrund, dazu eine SVG-Version und eine
+          Querformat-Variante. Ohne Logo sieht jedes Profil unfertig aus — auf Clutch und Sortlist
+          ist das direkt sichtbar neben Wettbewerbern.
+        </p>
+      </div>
+      <div class="blocker">
+        <div class="blocker__n">03</div>
+        <div class="blocker__t">Keine Referenzen, keine Reviews</div>
+        <p class="blocker__b">
+          Clutch, Sortlist, Trustpilot und Agenturmatching sind Bewertungsplattformen, keine
+          Branchenbücher. Auf Clutch machen verifizierte Kundenbewertungen den Großteil des
+          Rankings aus, und die Verifizierung läuft über ein Interview mit dem Kunden. Ein Profil
+          ohne eine einzige Bewertung rankt dort nicht und bringt fast nichts.
+        </p>
+        <p class="blocker__b">
+          Praktisch heißt das: erst einen bestehenden Kunden fragen, ob er ein 20-Minuten-Interview
+          gibt, dann das Profil anlegen. Reihenfolge umgekehrt = totes Profil.
+        </p>
+      </div>
+      <div class="blocker">
+        <div class="blocker__n">04</div>
+        <div class="blocker__t">Einzelunternehmen vs. Startup-Verzeichnisse</div>
+        <p class="blocker__b">
+          Laut Impressum seid ihr ein Einzelunternehmen ohne Handelsregistereintrag. Crunchbase,
+          Wellfound und F6S sind auf finanzierte Startups mit Gesellschaftsform ausgelegt.
+          Eintragen könnt ihr euch, aber das Profil bleibt dünn (keine Funding-Runde, kein HRB,
+          keine Investoren) — und dünne Profile sind schwache Entity-Signale.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 PAKETE ============ -->
+  <section>
+    <div class="eyebrow">// 04 — Bewerbungs-Pakete</div>
+    <h2>Vier Pakete decken alle Formulare ab</h2>
+    <p class="lede">
+      Die Plattformen fragen nicht 20 verschiedene Dinge, sondern vier wiederkehrende Bündel.
+      Einmal zusammenstellen, dann überall einfügen. <span class="chip chip--gap">fehlt</span>
+      markiert, was ihr noch liefern müsst.
+    </p>
+
+    <div class="grid-2">
+      <div class="pkg">
+        <div class="pkg__h">Paket A · NAP</div>
+        <div class="pkg__for">Gelbe Seiten · 11880 · IHK Schwaben · Trustpilot</div>
+        <ul>
+          <li>Firmierung: Johannes Hartmann (Growth Creators)</li>
+          <li>Muesmannstraße 10, 86199 Augsburg</li>
+          <li>Telefon <span class="chip chip--gap">fehlt</span></li>
+          <li>johannes@growth-creators.ai</li>
+          <li>https://growth-creators.ai</li>
+          <li>Branche: Online-Marketing / Werbeagentur</li>
+          <li>Öffnungszeiten (Mo–Fr, Zeiten festlegen)</li>
+          <li>Logo 512×512 <span class="chip chip--gap">fehlt</span></li>
+        </ul>
+      </div>
+
+      <div class="pkg">
+        <div class="pkg__h">Paket B · Agenturprofil</div>
+        <div class="pkg__for">Sortlist · Clutch · dasauge · Design Made in Germany</div>
+        <ul>
+          <li>Alles aus Paket A</li>
+          <li>Kurz- und Langbeschreibung (Abschnitt 02), Clutch auf Englisch</li>
+          <li>Leistungs-Kategorien mit Prozent-Gewichtung, z. B. SEO 30 %, Paid 25 %, Web 25 %, Strategie 20 %</li>
+          <li>Mitarbeiterzahl 2–10 · Gründungsjahr <span class="chip chip--gap">fehlt</span></li>
+          <li>Mindestbudget 2.500 € / min. project size $10,000+</li>
+          <li>Märkte DE, AT, CH · Sprache Deutsch</li>
+          <li>2–3 Projekte mit Bild, Aufgabe, Ergebnis <span class="chip chip--gap">fehlt</span></li>
+          <li>1 Kundenreferenz mit Ansprechpartner <span class="chip chip--gap">fehlt</span></li>
+          <li>LinkedIn-Firmenseite <span class="chip chip--gap">fehlt</span></li>
+        </ul>
+      </div>
+
+      <div class="pkg">
+        <div class="pkg__h">Paket C · Personenprofil</div>
+        <div class="pkg__for">Qwoted · unternehmer.de · LinkedIn</div>
+        <ul>
+          <li>Name, Rolle: Johannes Hartmann, Co-Founder Business · Strategie &amp; Positionierung</li>
+          <li>Raphael, Nachname <span class="chip chip--gap">fehlt</span></li>
+          <li>Foto: <code>/images/founder-jo.jpg</code>, <code>founder-raphael.jpg</code></li>
+          <li>Bio 1 Satz (aus <code>authors.ts</code>) und 3 Sätze</li>
+          <li>Expertenthemen: B2B-Leadgenerierung, GEO/AEO, SEO nach AI Overviews, Revenue-Share-Modelle, DSGVO-konformes AI-Marketing</li>
+          <li>Firmenzugehörigkeit + Link auf growth-creators.ai</li>
+        </ul>
+      </div>
+
+      <div class="pkg">
+        <div class="pkg__h">Paket D · Pitch-Mail</div>
+        <div class="pkg__for">Agenturmatching · unternehmer.de · Presse</div>
+        <ul>
+          <li>Positionierung in 2 Sätzen (Abschnitt 02)</li>
+          <li>Wunsch-Projekte: B2B-Tech, DACH-Mittelstand, Leadgenerierung</li>
+          <li>Budgetrahmen ab 2.500 €, Partnerschaft ab ca. 10.000 € über 4 Monate</li>
+          <li>Alleinstellung: Vergütung am Ergebnis, Eine-Nische-ein-Kunde-Regel, Founder-Betreuung</li>
+          <li>Für unternehmer.de zusätzlich 3 Themenvorschläge + Textprobe</li>
+          <li>Referenzen <span class="chip chip--gap">fehlt</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 PLATTFORMEN ============ -->
+  <section>
+    <div class="eyebrow">// 05 — Plattform-Matrix</div>
+    <h2>Was jede Plattform zusätzlich verlangt</h2>
+    <p class="lede">
+      „Zusätzlich" heißt: über den Datensatz aus 01 hinaus. Sortiert nach Wirkung pro Aufwand
+      für eine deutsche B2B-Agentur.
+    </p>
+
+    <h3>Stufe A — jetzt machen</h3>
+    <div class="scroller">
+      <table>
+        <thead><tr><th>Plattform</th><th>Zusätzlich nötig</th><th>Kosten</th><th>Warum</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="field"><a href="https://www.linkedin.com/company/setup/new/">LinkedIn Firmenseite</a></td>
+            <td>Paket A + Logo, Branche, Unternehmensgröße, Gründungsjahr, Slogan</td>
+            <td class="nowrap"><span class="chip chip--free">frei</span></td>
+            <td>Zuerst anlegen — bei Clutch loggt man sich per LinkedIn ein, Sortlist und Crunchbase verlangen sie zur Verifizierung</td>
+          </tr>
+          <tr>
+            <td class="field"><a href="https://www.ihk.de/schwaben">IHK Schwaben</a></td>
+            <td>Paket A + IHK-Mitgliedsnummer, Ansprechpartner, Branchenschlüssel</td>
+            <td class="nowrap"><span class="chip chip--free">frei</span></td>
+            <td>Als Augsburger Gewerbe seid ihr Pflichtmitglied — der Eintrag existiert vermutlich schon und muss nur korrigiert werden. Höchste Domain-Autorität der Liste</td>
+          </tr>
+          <tr>
+            <td class="field"><a href="https://www.gelbeseiten.de/starteintrag">Gelbe Seiten</a></td>
+            <td>Paket A</td>
+            <td class="nowrap"><span class="chip chip--gap">Achtung</span></td>
+            <td><strong>Der „Starteintrag" ist nur 3 Monate frei</strong> und geht danach automatisch in ein Jahresabo zu 29,90 €/Monat über, kündbar 6 Wochen vor Laufzeitende. Wenn ihr das nicht wollt: den kostenlosen Grundeintrag wählen — Adresse, Telefon, Öffnungszeiten, dauerhaft gratis</td>
+          </tr>
+          <tr>
+            <td class="field"><a href="https://firma-eintragen-kostenlos.11880.com/">11880</a></td>
+            <td>Paket A</td>
+            <td class="nowrap"><span class="chip chip--free">Basis frei</span></td>
+            <td>Zweites NAP-Zitat, gleiche Daten. In ca. 3 Minuten erledigt</td>
+          </tr>
+          <tr>
+            <td class="field"><a href="https://www.sortlist.de/apply">Sortlist.de</a></td>
+            <td>Paket B; nach Anmeldung Onboarding-Webinar</td>
+            <td class="nowrap"><span class="chip chip--free">frei</span></td>
+            <td>Agentur-Marktplatz mit echtem DACH-Traffic; bringt zusätzlich Anfragen</td>
+          </tr>
+          <tr>
+            <td class="field"><a href="https://clutch.co/get-listed">Clutch.co</a></td>
+            <td>Paket B auf Englisch + mindestens 1 verifizierte Bewertung</td>
+            <td class="nowrap"><span class="chip chip--free">Basis frei</span></td>
+            <td>Profiltyp „Basic" wählen. Anlage dauert ~10 Min., danach Redaktionsprüfung. Wird von LLMs als Agentur-Referenz gelesen — aber erst mit Bewertung sinnvoll</td>
+          </tr>
+          <tr>
+            <td class="field"><a href="https://www.agenturmatching.de/fuer-agenturen">Agenturmatching.de</a></td>
+            <td>Paket D</td>
+            <td class="nowrap">Provision nur auf real umgesetztes Volumen</td>
+            <td>Kein Verzeichnis, sondern Ausschreibungs-Vermittler: pro Projekt werden max. 5 Agenturen vorgestellt. Quartalsweise Profil-Update erwartet</td>
+          </tr>
+          <tr>
+            <td class="field"><a href="https://dasauge.de/info/">dasauge.de</a></td>
+            <td>Paket B + Werkschau-Bilder</td>
+            <td class="nowrap"><span class="chip chip--free">dauerhaft frei</span></td>
+            <td>Vollmitgliedschaft unbefristet kostenlos; alte, gut indexierte DE-Kreativplattform</td>
+          </tr>
+          <tr>
+            <td class="field"><a href="https://business.trustpilot.com/signup">Trustpilot</a></td>
+            <td>Paket A + Domain-Verifizierung, dann Kunden einladen</td>
+            <td class="nowrap"><span class="chip chip--free">Basis frei</span></td>
+            <td>Erscheint in Brand-Suchen; leeres Profil schadet nicht, hilft aber auch nicht</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Stufe B — abwägen</h3>
+    <div class="scroller">
+      <table>
+        <thead><tr><th>Plattform</th><th>Zusätzlich nötig</th><th>Kosten</th><th>Einschätzung</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="field"><a href="https://www.designmadeingermany.de/verzeichnis/neu/agentureintrag/">Design Made in Germany</a></td>
+            <td>Nur 3 Felder: Website-URL, deutsche Standorte, Suchbegriffe (max. 60 Zeichen). Alle weiteren Daten zieht die Plattform automatisch von eurer Website</td>
+            <td class="nowrap">200 € + MwSt./Jahr<br>350 € / 2 J. · 450 € / 3 J.</td>
+            <td>War in der ersten Fassung als kostenlos gelistet — ist es nicht. Weil die Daten von eurer Seite gezogen werden: erst Website-Metadaten und Logo finalisieren, dann buchen. 30 Tage Rücktrittsrecht</td>
+          </tr>
+          <tr>
+            <td class="field"><a href="https://www.crunchbase.com/add-new">Crunchbase</a></td>
+            <td>Gründungsjahr, Rechtsform, LinkedIn-URL, Gründerprofile</td>
+            <td class="nowrap"><span class="chip chip--free">Basis frei</span></td>
+            <td>Erst nach dem bestehenden Eintrag suchen und ggf. „claim" statt neu anlegen. Crunchbase ist ausdrücklich auf das Tech-Ökosystem beschränkt und entfernt unpassende Profile — als Agentur ohne Funding grenzwertig, aber ein starker <code>sameAs</code>-Anker</td>
+          </tr>
+          <tr>
+            <td class="field"><a href="https://app.qwoted.com/users/sign_up">Qwoted</a></td>
+            <td>Paket C — Personen-Profil, nicht Firmenprofil</td>
+            <td class="nowrap"><span class="chip chip--free">frei</span></td>
+            <td>Höchstes Potenzial der ganzen Liste — führt zu echten Presse-Nennungen statt Verzeichniszeilen. Kostet aber laufend Zeit: Anfragen kommen täglich und müssen schnell beantwortet werden. Überwiegend US-Medien</td>
+          </tr>
+          <tr>
+            <td class="field"><a href="https://unternehmer.de/autor-werden">unternehmer.de</a></td>
+            <td>Paket C + Paket D: 3 Themenvorschläge, Autorenbio, Foto, Textprobe</td>
+            <td class="nowrap"><span class="chip chip--free">frei</span></td>
+            <td>Redaktioneller Beitrag in deutscher B2B-Zielgruppe — inhaltlich der beste Fit eurer Themen</td>
+          </tr>
+          <tr>
+            <td class="field"><a href="https://www.awwwards.com/submit/">Awwwards</a></td>
+            <td>Live-URL, Projektbeschreibung, Credits, Bildmaterial</td>
+            <td class="nowrap">$65 / Einreichung<br>$165 für 3 pro Jahr</td>
+            <td>Bewertet Design 40 %, Usability 30 %, Kreativität 20 %, Inhalt 10 %. Eure Seite ist eigenständig genug für eine Chance auf Honorable Mention. Reines Prestige-Signal, kein Leadkanal</td>
+          </tr>
+          <tr>
+            <td class="field"><a href="https://github.com/organizations/plan">GitHub Organisation</a></td>
+            <td>Mindestens ein echtes öffentliches Repo</td>
+            <td class="nowrap"><span class="chip chip--free">frei</span></td>
+            <td>Nur sinnvoll, wenn ihr wirklich etwas veröffentlicht. Leere Org = kein Signal</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Stufe C — passt nicht</h3>
+    <div class="scroller">
+      <table>
+        <thead><tr><th>Plattform</th><th>Was dort gelistet wird</th><th>Verdikt</th></tr></thead>
+        <tbody>
+          <tr><td class="field">FuturePedia</td><td>Öffentlich nutzbare KI-Tools</td><td><span class="chip chip--skip">überspringen</span> — ihr habt kein Tool, das man aufrufen kann</td></tr>
+          <tr><td class="field">AlternativeTo</td><td>Software-Produkte als Alternative zu anderen</td><td><span class="chip chip--skip">überspringen</span> — Dienstleistung ist keine Alternative zu einer App</td></tr>
+          <tr><td class="field">Wellfound</td><td>Startups mit offenen Stellen</td><td><span class="chip chip--skip">nur beim Einstellen</span></td></tr>
+          <tr><td class="field">F6S</td><td>Startups für Acceleratoren und Programme</td><td><span class="chip chip--skip">überspringen</span> — Agenturen sind dort Randfall</td></tr>
+          <tr><td class="field">StartupBase, Launching Next, StartupBlink</td><td>Produkt-Launches und Startup-Ökosysteme</td><td><span class="chip chip--skip">überspringen</span> — Launch-Verzeichnisse ohne Launch</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      <strong>Die Ausnahme:</strong> Sobald ihr die Wissens-Engine oder die Growth Analyse als
+      öffentlich nutzbares Tool herausgebt — auch nur als kleiner Rechner oder Audit-Generator —
+      werden FuturePedia, AlternativeTo und die Launch-Verzeichnisse auf einen Schlag legitim.
+      Das wäre ein Produkt-Entscheid, kein SEO-Entscheid.
+    </p>
+  </section>
+
+  <!-- ============ 05 NENNUNGEN ============ -->
+  <section>
+    <div class="eyebrow">// 06 — Nennungen ohne Formular</div>
+    <h2>Reddit und LinkedIn</h2>
+    <p class="lede">
+      Hier gibt es kein Eingabefeld, sondern nur Verhalten — und in beiden Fällen ist der
+      Reflex „Link posten" der schnellste Weg zum Gegenteil.
+    </p>
+    <ul>
+      <li>
+        <strong>Reddit:</strong> Die Annahme stimmt — Reddit-Inhalte werden von LLMs stark
+        gewichtet. Nur bestraft Reddit Eigenwerbung härter als jede andere Plattform:
+        Neue Accounts, die Links streuen, werden von Moderatoren und Automod entfernt, oft
+        subreddit-übergreifend. Praktikabel ist nur der langsame Weg: ein Account pro Person
+        (nicht pro Firma), erst mehrere Wochen fachlich antworten, die Domain nur nennen, wenn
+        sie eine konkret gestellte Frage beantwortet.
+      </li>
+      <li>
+        <strong>Subreddits mit Fit:</strong> r/marketing und r/SEO für Fachthemen,
+        r/de und r/selbststaendig für den DACH-Kontext. r/webdesign ist für euch der
+        schwächste — dort geht es um Optik, nicht um Pipeline.
+      </li>
+      <li>
+        <strong>LinkedIn:</strong> Für den Entity-Konsens zählt weniger der einzelne Post als
+        die Firmenseite mit identischem Namen, identischer Adresse und Link auf die kanonische
+        Domain, plus beide Gründerprofile, die als Mitarbeiter darauf verweisen. Das ist die
+        Verknüpfung, die Google und LLMs auswerten.
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============ 06 CODE ============ -->
+  <section>
+    <div class="eyebrow">// 07 — Rückkopplung in die Website</div>
+    <h2>Ohne diesen Schritt war die Arbeit halb umsonst</h2>
+    <p class="lede">
+      In <code>src/lib/schema.ts</code> lässt <code>organizationSchema()</code> das
+      <code>sameAs</code>-Feld bewusst weg — im Kommentar steht, dass die Profil-URLs noch nicht
+      vorliegen. Genau die entstehen jetzt. <code>sameAs</code> ist das Feld, mit dem ihr Google
+      und LLMs sagt: diese Profile sind alle dieselbe Firma. Ohne das bleiben es verstreute
+      Erwähnungen statt einer Entität.
+    </p>
+    <pre><span class="c-com">// src/lib/schema.ts — organizationSchema(), nach dem Anlegen der Profile</span>
+<span class="c-key">return</span> {
+  <span class="c-str">'@context'</span>: <span class="c-str">'https://schema.org'</span>,
+  <span class="c-str">'@type'</span>: <span class="c-str">'Organization'</span>,
+  name: brand.name,
+  url: SITE_URL,
+  <span class="c-com">// … bestehende Felder …</span>
+  logo: absoluteUrl(<span class="c-str">'/images/logo-512.png'</span>),      <span class="c-com">// Blocker 03</span>
+  email: <span class="c-str">'johannes@growth-creators.ai'</span>,
+  telephone: <span class="c-str">'+49 821 …'</span>,                        <span class="c-com">// Blocker 02</span>
+  vatID: <span class="c-str">'DE458356152'</span>,
+  address: {
+    <span class="c-str">'@type'</span>: <span class="c-str">'PostalAddress'</span>,
+    streetAddress: <span class="c-str">'Muesmannstraße 10'</span>,
+    postalCode: <span class="c-str">'86199'</span>,
+    addressLocality: <span class="c-str">'Augsburg'</span>,
+    addressCountry: <span class="c-str">'DE'</span>,
+  },
+  sameAs: [
+    <span class="c-str">'https://www.linkedin.com/company/…'</span>,
+    <span class="c-str">'https://clutch.co/profile/…'</span>,
+    <span class="c-str">'https://www.sortlist.de/agency/…'</span>,
+    <span class="c-str">'https://www.crunchbase.com/organization/…'</span>,
+  ],
+};</pre>
+    <p>
+      Dieselbe Adresse gehört zusätzlich in die <code>llms.txt</code> in <code>public/</code> —
+      dort lesen Crawler die Firmendaten im Klartext, ohne JSON-LD parsen zu müssen.
+    </p>
+  </section>
+
+  <!-- ============ REIHENFOLGE ============ -->
+  <section>
+    <div class="eyebrow">// 08 — Reihenfolge</div>
+    <h2>In dieser Abfolge, nicht parallel</h2>
+    <div class="scroller">
+      <table>
+        <thead><tr><th>Schritt</th><th>Was</th><th>Blockiert</th></tr></thead>
+        <tbody>
+          <tr><td class="field">1</td><td>Telefonnummer besorgen, Logo exportieren, Raphaels Nachname + Gründungsjahr ergänzen, 301 von relaunch12x.agency setzen</td><td>alles Weitere</td></tr>
+          <tr><td class="field">2</td><td>Paket A–D einmal ausformulieren und ablegen</td><td>jedes Formular</td></tr>
+          <tr><td class="field">3</td><td>LinkedIn-Firmenseite anlegen</td><td>Clutch, Sortlist, Crunchbase</td></tr>
+          <tr><td class="field">4</td><td>Einen Kunden für ein Referenz-Interview gewinnen</td><td>Clutch, Sortlist, Agenturmatching, Trustpilot</td></tr>
+          <tr><td class="field">5</td><td>IHK, Gelbe Seiten (Grundeintrag), 11880 — reine NAP-Einträge</td><td>—</td></tr>
+          <tr><td class="field">6</td><td>Sortlist, Clutch, dasauge</td><td>—</td></tr>
+          <tr><td class="field">7</td><td>Agenturmatching anschreiben, Qwoted-Profil, unternehmer.de pitchen</td><td>—</td></tr>
+          <tr><td class="field">8</td><td><code>sameAs</code>, <code>address</code>, <code>logo</code> in <code>schema.ts</code> nachziehen</td><td>—</td></tr>
+          <tr><td class="field">9</td><td>Optional und kostenpflichtig: Design Made in Germany, Awwwards</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <p class="foot">
+    Alle Werte stammen aus <code>impressum.astro</code>, <code>content.ts</code>,
+    <code>schema.ts</code>, <code>authors.ts</code> und <code>astro.config.mjs</code> —
+    nichts davon ist erfunden. Felder mit <span class="chip chip--gap">fehlt</span> existieren im
+    Repo nicht und müssen von euch kommen. Alle Anmelde-URLs, Preise und Aufnahmeregeln wurden im
+    August 2026 direkt bei den Anbietern geprüft — dabei haben sich zwei Angaben der ersten Fassung
+    korrigiert: Design Made in Germany kostet 200 € + MwSt. pro Jahr statt nichts, und der
+    Gelbe-Seiten-Starteintrag ist nur drei Monate frei. Anbieter ändern solche Konditionen
+    regelmäßig; vor dem Buchen kurz gegenprüfen.
+  </p>
+
+</div>
+</body>
+</html>
